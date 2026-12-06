@@ -239,10 +239,14 @@ body {
 .tile.miss .tile-face { background: var(--absent); }   /* önceden denenmiş ama çıkmamış harf */
 .tile.answer .tile-face { background: var(--wrong); }  /* kaybedince açılan cevap */
 .tile.solved-row .tile-face { background: var(--correct-dark); }
-/* harf açılırken yatay (rotateY) çevirme, yalnız iç yüz döner */
-.tile-face.flip { animation: flipReveal .32s ease-out both; }
+/* harf açılırken yatay (rotateY) çevirme, yalnız iç yüz döner.
+   NYT Wordle ile aynı hız: 500 ms (250 kapanış + 250 açılış), harf ve renk
+   dönüşün ortasında gelir; kutucuklar 300 ms arayla başlar (game.js). */
+.tile-face.flip { animation: flipReveal .5s ease-in both; }
 @keyframes flipReveal {
-  0%   { transform: rotateY(90deg); }
+  0%   { transform: rotateY(0deg);  background: var(--tile-empty); color: transparent; }
+  49.9% { background: var(--tile-empty); color: transparent; }
+  50%  { transform: rotateY(90deg); }
   100% { transform: rotateY(0deg);  }
 }
 @media (prefers-reduced-motion: reduce) {
@@ -696,3 +700,20 @@ body.kb-hidden .keyboard { display: none; }
 
 #archive-modal { z-index:60; }
 #help-modal { z-index:70; }
+
+/* Mobilde sonuç/istatistik penceresi ekran boyunu aşmasın: pencere görünür
+   yüksekliğe sığar, kısa ekranlarda boşluklar ve dağılım çubukları sıkılaşır. */
+@media (max-width: 600px) {
+  #end-modal, #stats-modal { padding: 12px; }
+  #end-modal .modal, #stats-modal .modal { max-height: calc(100vh - 24px); max-height: calc(100dvh - 24px); padding: 18px 16px 16px; }
+}
+@media (max-width: 600px) and (max-height: 800px) {
+  #end-modal .modal h2, #stats-modal .modal h2 { margin-bottom: 6px; }
+  #end-modal #end-sub { margin-bottom: 8px; }
+  #end-modal .stats-lines, #stats-modal .stats-lines { margin-bottom: 8px; }
+  #end-modal .win-record, #stats-modal .win-record { margin-top: 8px; }
+  #end-modal .wr-title, #stats-modal .wr-title { margin-bottom: 6px; }
+  #end-modal .wr-rows, #stats-modal .wr-rows { gap: 3px; }
+  #end-modal .wr-bar, #stats-modal .wr-bar { padding: 1px 8px; }
+  #stats-modal .today-result { padding: 10px; margin-bottom: 10px; }
+}
