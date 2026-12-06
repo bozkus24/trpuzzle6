@@ -243,6 +243,8 @@
   // ---- Render ----
   // opts.flip  : yeni açılan harf (o harfe ait tile'lara flip animasyonu)
   // opts.dropLast : true ise son (yeni eklenen) kelime satırı aşağı düşme animasyonuyla girer
+  // NYT Wordle ile aynı: kutucuk başına 500 ms dönüş, 300 ms aralık (style.css flipReveal).
+  const REVEAL_MS = 500, REVEAL_STEP_MS = 300;
   function render(opts) {
     opts = opts || {};
     const flip = opts.flip || null;
@@ -277,7 +279,7 @@
           if (solved && !miss) cls += " solved-row";
           if (flip && ch === flip && !miss) {
             faceCls += " flip";
-            face.style.animationDelay=(Math.min(revealCount++,4)*180)+'ms';
+            face.style.animationDelay=(Math.min(revealCount++,4)*REVEAL_STEP_MS)+'ms';
           }
           face.textContent = ch;
         } else if (state.status === "lost") {
@@ -293,7 +295,7 @@
     });
 
     renderKeyboard();
-    return reduced||!revealCount?0:Math.min(revealCount-1,4)*180+320;
+    return reduced||!revealCount?0:Math.min(revealCount-1,4)*REVEAL_STEP_MS+REVEAL_MS;
   }
 
   function renderKeyboard() {
@@ -556,7 +558,7 @@
     const todayNo = puzzleNumber(TrPuzzleClock.calendar());
     const grid = $("#archive-grid");
     let html = "";
-    for (let n = todayNo; n >= puzzleNumber(new Date(2026, 9, 1)); n--) {
+    for (let n = todayNo; n >= puzzleNumber(new Date(2026, 10, 1)); n--) { // arşiv 1 Kasım 2026dan başlar
       const saved = loadSaved(puzzleKey(n));
       let cls = "archive-item";
       if (saved && saved.status === "won") cls += " solved";
