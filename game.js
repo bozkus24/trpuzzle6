@@ -206,7 +206,6 @@
       state.words=v.words;state.guessed=new Set(v.guessed);state.absent=new Set(v.absent);state.wrong=v.wrong;state.status=v.status;
       const revealTime=render(v.wrong>oldWrong?{dropLast:!v.done}:{flip:letter});saveGame();
       if(v.done){finishGame(v.win,revealTime);return;}
-      flashMessage(v.wrong>oldWrong?"'"+letter+"' harfi bulunmuyor - yeni kelime eklendi.":"'"+letter+"' harfini buldun!");
       if(revealTime)await new Promise(resolve=>setTimeout(resolve,revealTime));
     }catch(e){if(request===remoteRequest)flashMessage(e.message);}
     finally{if(request===remoteRequest)remotePending=false;}
@@ -243,8 +242,8 @@
   // ---- Render ----
   // opts.flip  : yeni açılan harf (o harfe ait tile'lara flip animasyonu)
   // opts.dropLast : true ise son (yeni eklenen) kelime satırı aşağı düşme animasyonuyla girer
-  // NYT Wordle ile aynı: kutucuk başına 500 ms dönüş, 300 ms aralık (style.css flipReveal).
-  const REVEAL_MS = 500, REVEAL_STEP_MS = 300;
+  // Harfler beklemeden, hepsi birlikte açılır (style.css flipReveal ile eşleşmeli).
+  const REVEAL_MS = 200, REVEAL_STEP_MS = 0;
   function render(opts) {
     opts = opts || {};
     const flip = opts.flip || null;
