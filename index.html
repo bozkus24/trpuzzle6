@@ -1,7 +1,24 @@
 <!DOCTYPE html>
 <html lang="tr">
 <head>
-<script defer id="tp-privacy-script" src="/assets/privacy-controls.js?v=consent-v1"></script>
+<meta charset="UTF-8" />
+<!-- trpuzzle-consent-start -->
+<script>
+window.dataLayer = window.dataLayer || [];
+window.gtag = window.gtag || function () { window.dataLayer.push(arguments); };
+window.gtag('consent', 'default', {
+  ad_storage: 'denied', ad_user_data: 'denied', ad_personalization: 'denied',
+  analytics_storage: 'denied', functionality_storage: 'denied',
+  personalization_storage: 'denied', security_storage: 'granted'
+});
+window.gtag('set', 'ads_data_redaction', true);
+window.gtag('set', 'url_passthrough', false);
+</script>
+<script src="/assets/consent-state.js?v=20261213"></script>
+<script src="/assets/consent-config.js?v=20261213"></script>
+<link rel="stylesheet" href="/assets/consent.css?v=20261213">
+<script defer id="tp-privacy-script" src="/assets/privacy-controls.js?v=20261213"></script>
+<!-- trpuzzle-consent-end -->
 <meta name="google-adsense-account" content="ca-pub-7993571496408496">
 
 <script>
@@ -112,7 +129,7 @@
 </script>
 <!-- game-security-end -->
 
-  <meta charset="UTF-8" />
+  
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
   <meta name="theme-color" content="#e8862a" />
   <title>Tilkile - TrPuzzle</title>
@@ -1336,7 +1353,7 @@ c0 -41 -6 -73 -15 -88 -19 -28 -100 -82 -139 -92 l-29 -7 7 -83 c8 -101 3
 
   <main class="game">
     <div class="status-row">
-      <div class="lives" id="lives" aria-label="Kalan can">
+      <div class="lives" id="lives" role="img" aria-label="Kalan can">
         <span class="hearts" id="hearts"></span>
       </div>
     </div>
